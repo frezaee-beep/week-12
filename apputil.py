@@ -6,8 +6,31 @@ import matplotlib.pyplot as plt
 
 
 def update_board(current_board):
-    # your code here ...
-    updated_board = current_board
+    """Return the board after one step of Conway's Game of Life."""
+    rows, cols = current_board.shape
+    updated_board = np.zeros_like(current_board)
+
+    for i in range(rows):
+        for j in range(cols):
+            row_start = max(0, i - 1)
+            row_end = min(rows, i + 2)
+            col_start = max(0, j - 1)
+            col_end = min(cols, j + 2)
+
+            neighbors = current_board[
+                row_start:row_end,
+                col_start:col_end
+            ]
+
+            live_neighbors = np.sum(neighbors) - current_board[i, j]
+
+            if current_board[i, j] == 1:
+                if live_neighbors in [2, 3]:
+                    updated_board[i, j] = 1
+
+            else:
+                if live_neighbors == 3:
+                    updated_board[i, j] = 1
 
     return updated_board
 
