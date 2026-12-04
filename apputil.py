@@ -63,3 +63,5 @@ def show_game(game_board, n_steps=10, pause=0.5):
         # wait for the next step
         if step + 1 < n_steps:
             time.sleep(pause)
+
+        
